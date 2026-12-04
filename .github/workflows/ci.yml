@@ -5,12 +5,18 @@ on: [pull_request]
 # See this page for available Xcode versions:
 # https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md
 env:
-  DEVELOPER_DIR: /Applications/Xcode_16.3.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
 
 jobs:
   build:
 
     runs-on: macos-15
+    # Permissions granted to secrets.GITHUB_TOKEN
+    permissions:
+      contents: read
+      issues: read # Used by Danger to read the PR as an issue
+      pull-requests: write # Used by Danger to comment on the PR
+      statuses: write # Used by Danger to set the commit status
 
     steps:
     - uses: actions/checkout@v2
@@ -33,7 +39,7 @@ jobs:
 
     - name: Build and test
       env:
-        GITHUB_API_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN_CI }}
+        GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: bundle exec fastlane ci_check
 
     - uses: actions/upload-artifact@v4

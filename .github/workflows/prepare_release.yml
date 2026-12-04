@@ -6,12 +6,15 @@ on:
 # See this page for available Xcode versions:
 # https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md
 env:
-  DEVELOPER_DIR: /Applications/Xcode_16.3.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
 
 jobs:
   build:
 
     runs-on: macos-15
+    permissions:
+      contents: read
+      pull-requests: write # Used to create the release PRs
 
     if: contains(github.ref, 'release') # allow to filter on release branches only
     steps:
@@ -27,5 +30,5 @@ jobs:
 
     - name: Prepare release
       env:
-        GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN_CI }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: bundle exec fastlane create_release_pr

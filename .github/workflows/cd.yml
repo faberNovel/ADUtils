@@ -8,12 +8,14 @@ on:
 # See this page for available Xcode versions:
 # https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md
 env:
-  DEVELOPER_DIR: /Applications/Xcode_16.3.app/Contents/Developer
+  DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
 
 jobs:
   build:
 
     runs-on: macos-15
+    permissions:
+      contents: write # Used to create the GitHub release and tag
 
     steps:
     - uses: actions/checkout@v2
@@ -28,6 +30,6 @@ jobs:
 
     - name: Publish release
       env:
-        GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN_CI }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         COCOAPODS_TRUNK_TOKEN: ${{ secrets.COCOAPODS_TOKEN_CI }}
       run: bundle exec fastlane publish_release
