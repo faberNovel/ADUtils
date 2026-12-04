@@ -14,6 +14,8 @@ jobs:
   build:
 
     runs-on: macos-15
+    permissions:
+      contents: write # Used to create the GitHub release and tag
 
     steps:
     - uses: actions/checkout@v2
@@ -28,6 +30,6 @@ jobs:
 
     - name: Publish release
       env:
-        GITHUB_TOKEN: ${{ secrets.PERSONAL_ACCESS_TOKEN_CI }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         COCOAPODS_TRUNK_TOKEN: ${{ secrets.COCOAPODS_TOKEN_CI }}
       run: bundle exec fastlane publish_release
